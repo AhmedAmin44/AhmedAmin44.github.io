@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Amin — Flutter Developer</title>
+<meta name="description" content="Ahmed Amin — Flutter Developer building fast iOS & Android apps from one codebase. Flutter, Dart, Firebase, REST APIs, Socket.IO, Cubit/Bloc, MVVM & Clean Architecture.">
+<link rel="icon" href="assets/avatar.jpg">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f1a2e; --card:#13203a; --card2:#16263f;
+  --text:#eaf1fb; --muted:#9db4d4; --line:#22365a;
+  --accent:#13b9fd; --accent2:#02569b; --gold:#f5c542;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,var(--bg),var(--bg2) 40%,var(--bg));color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Sans Arabic',sans-serif;line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+.nav .brand{font-weight:800;font-size:1.05rem;color:var(--text);margin-inline-end:auto}
+.nav a{color:var(--muted);font-size:.95rem}
+.nav a:hover{color:var(--text);text-decoration:none}
+.langbtn{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9rem}
+.langbtn:hover{border-color:var(--accent)}
+.hero{padding:64px 0 40px;display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+.avatar{width:160px;height:160px;border-radius:50%;border:3px solid var(--accent);object-fit:cover;box-shadow:0 10px 40px rgba(19,185,253,.25)}
+.hero h1{font-size:2.6rem;line-height:1.15}
+.hero .role{color:var(--accent);font-weight:700;font-size:1.25rem;margin-top:6px}
+.hero p{color:var(--muted);max-width:620px;margin-top:12px}
+.cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:700;border:1px solid var(--accent);color:var(--text)}
+.btn.primary{background:linear-gradient(90deg,var(--accent2),var(--accent));border:none;color:#fff}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 20px;min-width:140px}
+.stat b{font-size:1.5rem;color:var(--accent);display:block}
+.stat span{color:var(--muted);font-size:.85rem}
+section{padding:44px 0}
+h2{font-size:1.7rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:24px;max-width:720px}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem}
+.chip.hot{border-color:var(--accent);color:var(--accent);font-weight:700}
+.timeline{border-inline-start:2px solid var(--line);margin-inline-start:8px;padding-inline-start:24px;display:grid;gap:26px}
+.job{position:relative}
+.job::before{content:'';position:absolute;inset-inline-start:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.job h3{font-size:1.1rem}
+.job .when{color:var(--gold);font-size:.88rem;font-weight:600}
+.job p{color:var(--muted)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cert{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.cert b{display:block;font-size:.98rem}
+.cert span{color:var(--muted);font-size:.85rem}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.fbtn{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:.9rem}
+.fbtn.active{background:var(--accent2);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card .cover{height:190px;background:linear-gradient(135deg,var(--accent2),#0d2c52);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card .cover img{width:100%;height:100%;object-fit:cover}
+.card .cover .glyph{font-size:2.6rem;font-weight:800;color:rgba(255,255,255,.92);letter-spacing:.02em}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.badge{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:rgba(245,197,66,.15);color:var(--gold);border:1px solid rgba(245,197,66,.4)}
+.badge.work{background:rgba(19,185,253,.12);color:var(--accent);border-color:rgba(19,185,253,.4)}
+.card h3{font-size:1.12rem}
+.card p{color:var(--muted);font-size:.93rem;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.74rem;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted)}
+.links{display:flex;gap:14px;font-size:.9rem;font-weight:600}
+.shots{display:flex;gap:8px;margin-top:4px;overflow-x:auto;padding-bottom:4px}
+.shots img{width:62px;height:116px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;flex:none}
+.shots img.wide{width:150px;height:116px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;text-align:center}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:100}
+.lightbox.open{display:flex}
+.lightbox img{max-height:88vh;max-width:92vw;border-radius:14px}
+[dir="rtl"] body{font-family:'Noto Sans Arabic','Segoe UI',system-ui,sans-serif}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <span class="brand">Ahmed Amin</span>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#skills" data-i18n="navSkills">Skills</a>
+  <a href="#experience" data-i18n="navExp">Experience</a>
+  <a href="#projects" data-i18n="navProjects">Projects</a>
+  <a href="#certs" data-i18n="navCerts">Certifications</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+  <button class="langbtn" id="langBtn">العربية</button>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <img class="avatar" src="assets/avatar.jpg" alt="Ahmed Amin">
+    <div>
+      <h1>Ahmed Amin</h1>
+      <div class="role" data-i18n="role">Flutter Developer · Mobile App Developer</div>
+      <p data-i18n="heroP">I build fast iOS &amp; Android apps from one codebase with Flutter &amp; Dart — real-time ride-hailing, booking marketplaces, e-learning platforms, and clean architecture that ships to the stores.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects" data-i18n="ctaProjects">View projects</a>
+        <a class="btn" href="https://github.com/AhmedAmin44" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmed-amin44" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://mostaql.com/u/Ahmed_Amin44" target="_blank" rel="noopener">Mostaql</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statProjects">12+</b><span data-i18n="statProjects">Projects built</span></div>
+        <div class="stat"><b>15</b><span data-i18n="statRepos">Public GitHub repos</span></div>
+        <div class="stat"><b>3</b><span data-i18n="statRoles">Multi-role platforms</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2 data-i18n="aboutH">About me</h2>
+    <p class="sub" data-i18n="aboutP">Mobile Developer at Ofq (Cairo) since September 2024, previously with the Digital Egypt Pioneers Initiative (DEPI). Benha University IT graduate (2021–2025). I build complete products with Flutter &amp; Dart: multi-role platforms with real-time tracking, wallets and bookings, e-learning apps with quizzes and dashboards, and secure systems with OTP auth — using Cubit/Bloc, MVVM and Clean Architecture, Firebase, REST APIs, Socket.IO, and Google Maps.</p>
+  </section>
+
+  <section id="skills">
+    <h2 data-i18n="skillsH">Skills</h2>
+    <p class="sub" data-i18n="skillsP">The stack I use every day, proven across the projects below.</p>
+    <div class="chips" id="skillChips"></div>
+  </section>
+
+  <section id="experience">
+    <h2 data-i18n="expH">Experience</h2>
+    <div class="timeline">
+      <div class="job">
+        <h3>Mobile Developer — Ofq</h3>
+        <div class="when">Sep 2024 – Present · Cairo, Egypt (Hybrid)</div>
+        <p data-i18n="ofqP">Building Ofq Tech, an e-learning platform: a student app with video lessons, PDFs, timed quizzes, assignments and wallet recharge, plus an admin dashboard — and QR-code inventory tooling, with Flutter, Firebase, Cubit, and MVVM.</p>
+      </div>
+      <div class="job">
+        <h3>Mobile Application Developer — DEPI</h3>
+        <div class="when">Apr 2024 – Dec 2024 · Digital Egypt Pioneers Initiative</div>
+        <p data-i18n="depiP">Built ShopMe, a full e-commerce app with Clean Architecture — product browsing, authentication, and Firebase backend.</p>
+      </div>
+      <div class="job">
+        <h3 data-i18n="eduH">B.Sc. Information Technology — Benha University</h3>
+        <div class="when">2021 – 2025</div>
+        <p data-i18n="eduP">Graduation project: a student application app for submitting and tracking university requests, built with Flutter, Cubit, Dio REST APIs, and JWT auth.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 data-i18n="projH">Projects</h2>
+    <p class="sub" data-i18n="projP">Flagship products, professional work, and open-source apps — tap any screenshot to enlarge it.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="projectGrid"></div>
+  </section>
+
+  <section id="certs">
+    <h2 data-i18n="certsH">Certifications</h2>
+    <p class="sub" data-i18n="certsP">Training and courses behind the work.</p>
+    <div class="certs" id="certGrid"></div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2 data-i18n="contactH">Let's build your app</h2>
+      <p class="sub" style="margin:8px auto 20px" data-i18n="contactP">Have an app idea, a Flutter role, or a freelance project? Reach me on LinkedIn or GitHub — I reply fast.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn primary" href="https://www.linkedin.com/in/ahmed-amin44" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://mostaql.com/u/Ahmed_Amin44" target="_blank" rel="noopener">Mostaql</a>
+        <a class="btn" href="https://github.com/AhmedAmin44" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>© <span id="year"></span> Ahmed Amin · Flutter Developer · Cairo, Egypt</footer>
+<div class="lightbox" id="lightbox"><img alt="screenshot"></div>
+
+<script>
+const SKILLS = [
+  {n:'Flutter',hot:1},{n:'Dart',hot:1},{n:'Cubit / Bloc',hot:1},{n:'Firebase',hot:1},{n:'REST APIs',hot:1},{n:'Socket.IO',hot:1},{n:'Google Maps',hot:1},
+  {n:'Clean Architecture'},{n:'MVVM'},{n:'Provider'},{n:'GetX'},{n:'Dio'},{n:'Hive'},
+  {n:'Cloud Firestore'},{n:'Firebase Auth / OTP'},{n:'go_router'},{n:'GetIt'},
+  {n:'JWT'},{n:'QR Codes'},{n:'Local Notifications'},{n:'Payments & Wallets'},{n:'Kotlin (Android)'},{n:'Git & GitHub'}
+];
+
+const CERTS = [
+  {t:'Digital Egypt Pioneers — Mobile App Developer', s:'MCIT Egypt · Apr–Oct 2024'},
+  {t:'Flutter Advanced: Bloc & MVVM Pattern', s:'Udemy · Tharwat Samy · 18h · 2025'},
+  {t:'Flutter App Creation: Google Maps Integration', s:'Udemy · Tharwat Samy · 10h · 2025'},
+  {t:'Mobile Development with Flutter (100 hours)', s:'ARRAY Training · 2022'},
+  {t:'ALX Certificate of Achievement', s:'ALX · 2024'},
+  {t:'DEPI — Berlitz Business English Track', s:'MCIT Egypt · Apr–Oct 2024'}
+];
+
+const PROJECTS = [
+  {
+    id:'wava', cat:'unpub', cover:'assets/cover-wava.jpg', badge:{en:'Featured product',ar:'منتج مميز'},
+    title:{en:'Wava Pro — Ride-Hailing Platform',ar:'Wava Pro — منصة توصيل'},
+    desc:{en:'A complete ride-hailing platform with separate user and driver apps: fare negotiation with live driver offers, real-time trip tracking (in-app + Google Maps), in-trip chat and calls, emergency calls, wallets, ratings, support tickets, and an admin dashboard for analytics and profile control — powered by Socket.IO real-time updates and a Node.js/Firebase backend.',ar:'منصة توصيل كاملة بتطبيقين منفصلين للمستخدم والسائق: تفاوض على الأجرة مع عروض سائقين لحظية، تتبع رحلة مباشر (داخل التطبيق وجوجل مابس)، شات ومكالمات أثناء الرحلة، مكالمات طوارئ، محافظ، تقييمات، وتذاكر دعم، ولوحة تحكم للإحصائيات وإدارة الحسابات — بتحديثات لحظية Socket.IO وباك إند Node.js وFirebase.'},
+    tags:['Flutter','Socket.IO','Google Maps','Node.js','Firebase','Wallets'],
+    links:[{t:'Mostaql',u:'https://mostaql.com/u/Ahmed_Amin44/portfolio'}],
+    shots:['assets/shots/wava-onboard1.jpg','assets/shots/wava-onboard2.jpg','assets/shots/wava-tracking.jpg','assets/shots/wava-nav.jpg','assets/shots/wava-chat.jpg','assets/shots/wava-emergency.jpg','assets/shots/wava-ratings.jpg','assets/shots/wava-wallet.jpg']
+  },
+  {
+    id:'safhati', cat:'work', cover:'assets/cover-safhati.jpg', badge:{en:'Professional work · Ofq',ar:'شغل احترافي · Ofq'},
+    title:{en:'Safhati — Ofq Booking Platform',ar:'صفحتي — منصة حجوزات Ofq'},
+    desc:{en:'Built at Ofq: a three-role booking marketplace connecting users, shops, and marketers: users discover local shops and book services, shops manage offers, prices, bookings and workers, and marketers earn through referrals — with wallets, subscriptions, QR booking confirmation, and ratings. Packaged for both app stores.',ar:'اتبنت في Ofq: منصة حجوزات بثلاثة أدوار بتربط المستخدمين والمحلات والمسوقين: المستخدم بيكتشف المحلات وبيحجز خدمات، والمحل بيدير العروض والأسعار والحجوزات والعمال، والمسوق بيكسب من الإحالات — مع محافظ واشتراكات وتأكيد حجز بـ QR وتقييمات. جاهزة للنشر على المتجرين.'},
+    tags:['Flutter','Marketplace','Bookings','Wallets','QR Codes','Moyasar Payments'],
+    links:[{t:'Mostaql',u:'https://mostaql.com/u/Ahmed_Amin44/portfolio'},{t:'LinkedIn',u:'https://www.linkedin.com/in/ahmed-amin44'}],
+    shots:['assets/shots/safhati-shop.jpg','assets/shots/safhati-marketer.jpg','assets/shots/safhati-qr.jpg','assets/shots/safhati-booking.jpg','assets/shots/safhati-payment.jpg','assets/shots/safhati-wallet.jpg','assets/shots/safhati-bookings.jpg','assets/shots/safhati-offers.jpg']
+  },
+  {
+    id:'creavo', cat:'unpub', cover:'assets/cover-creavo.jpg', badge:{en:'Featured product',ar:'منتج مميز'},
+    title:{en:'Creavo — AI Habit & Challenges Platform',ar:'Creavo — منصة تحديات وعادات بالذكاء الاصطناعي'},
+    desc:{en:'An AI-powered habit-building platform: hyper-personalized daily micro-challenges generated by AI, adaptive progression paths with predictive difficulty adjustment, community and group challenges, and a services marketplace connecting skills to opportunities.',ar:'منصة بناء عادات مدعومة بالذكاء الاصطناعي: تحديات يومية صغيرة مخصصة لكل مستخدم بيولدها الذكاء الاصطناعي، مسارات تقدم تكيفية بتعدل الصعوبة تنبؤيًا، تحديات مجتمع وفرق، وسوق خدمات بيربط المهارات بالفرص.'},
+    tags:['Flutter','AI','Gamification','Community','Firebase'],
+    links:[],
+    shots:['assets/shots/creavo-home.jpg','assets/shots/creavo-challenge.jpg','assets/shots/creavo-path.jpg','assets/shots/creavo-community.jpg','assets/shots/creavo-group.jpg','assets/shots/creavo-search.jpg']
+  },
+  {
+    id:'ofq', cat:'work', cover:'assets/cover-ofq.jpg', badge:{en:'Professional work',ar:'شغل احترافي'},
+    title:{en:'Ofq Tech — E-Learning Platform',ar:'Ofq Tech — منصة تعليم إلكتروني'},
+    desc:{en:'An e-learning platform built at Ofq: a student app with video lessons, PDF materials, timed quizzes with instant scoring, assignments, and wallet recharge — plus a full admin dashboard for courses, students, and payments.',ar:'منصة تعليم إلكتروني اتبنت في Ofq: تطبيق طالب بدروس فيديو وملفات PDF واختبارات مؤقتة بتصحيح فوري وواجبات وشحن محفظة — بالإضافة للوحة تحكم كاملة للكورسات والطلاب والمدفوعات.'},
+    tags:['Flutter','REST APIs','Firebase','Cubit','Dashboard'],
+    links:[{t:'LinkedIn',u:'https://www.linkedin.com/in/ahmed-amin44'}],
+    shots:['assets/shots/ofq-home.jpg','assets/shots/ofq-lessons.jpg','assets/shots/ofq-quiz.jpg','assets/shots/ofq-video.jpg','assets/shots/ofq-dashboard.jpg']
+  },
+  {
+    id:'qr', cat:'work', glyph:'QR', badge:{en:'Professional work',ar:'شغل احترافي'},
+    title:{en:'QR Inventory App',ar:'تطبيق مخزون QR'},
+    desc:{en:'Daily inventory management with QR & barcode scanning for stock in/out, manual entry, searchable product lists, reports and invoices with share/print and CSV export — Hive offline storage, Clean Architecture, and Firebase sync.',ar:'إدارة مخزون يومية بمسح QR وباركود للإدخال والإخراج، إدخال يدوي، قوائم منتجات قابلة للبحث، تقارير وفواتير بمشاركة وطباعة وتصدير CSV — تخزين Hive أوفلاين وClean Architecture ومزامنة Firebase.'},
+    tags:['Flutter','Firebase','Cubit','Hive','Clean Architecture','QR Codes'],
+    links:[{t:'LinkedIn',u:'https://www.linkedin.com/in/ahmed-amin44'}]
+  },
+  {
+    id:'auvnet', cat:'oss', glyph:'AUVNET',
+    title:{en:'AUVNET Assessment App',ar:'تطبيق تقييم AUVNET'},
+    desc:{en:'Production-grade Flutter app built for the AUVNET internship assessment: Clean Architecture, Bloc state management, Firebase Auth & Firestore, Hive offline caching with connectivity-aware fallback, and typed error handling.',ar:'تطبيق Flutter بمستوى إنتاجي لتقييم تدريب AUVNET: Clean Architecture وإدارة حالة Bloc ومصادقة Firebase وFirestore وتخزين Hive أوفلاين مع كشف الاتصال ومعالجة أخطاء منظمة.'},
+    tags:['Flutter','Clean Architecture','Bloc','Firebase','Hive','GetIt'],
+    links:[{t:'GitHub',u:'https://github.com/AhmedAmin44/AUVNET-Internship-Assessment'}]
+  },
+  {
+    id:'password', cat:'oss', glyph:'OTP',
+    title:{en:'Password Generation System',ar:'نظام توليد كلمات السر'},
+    desc:{en:'Secure password management for protecting client data: admin-defined generation rules, email OTP authentication, automatic password rotation every 4 days with a countdown lock, and role-based access control.',ar:'نظام آمن لإدارة كلمات السر لحماية بيانات العملاء: قواعد توليد يحددها الأدمن، مصادقة OTP بالإيميل، تجديد تلقائي كل 4 أيام مع قفل بعدّاد، وصلاحيات حسب الدور.'},
+    tags:['Flutter','Firebase Auth','OTP','Cubit','MVVM'],
+    links:[{t:'GitHub',u:'https://github.com/AhmedAmin44/password_generation_android_ios'}]
+  },
+  {
+    id:'iot', cat:'oss', cover:'assets/cover-iot.jpg',
+    title:{en:'IoT Smart Home Secure',ar:'منزل ذكي آمن IoT'},
+    desc:{en:'Smart home control with full parental control: manage devices over HTTP, family members and children device permissions, consumption tracking, temperature sensing — tested with real LED hardware.',ar:'تحكم في منزل ذكي برقابة أبوية كاملة: إدارة أجهزة عبر HTTP، صلاحيات أفراد العيلة والأطفال، متابعة استهلاك، وحساس حرارة — متجرب على هاردوير LED حقيقي.'},
+    tags:['Flutter','IoT','Firebase','Supabase','HTTP','Notifications'],
+    links:[{t:'GitHub',u:'https://github.com/AhmedAmin44/IOT_smart_home'},{t:'Mostaql',u:'https://mostaql.com/portfolio/3760878-iot-smart-home-app'}],
+    shots:['assets/shots/iot-43.jpg','assets/shots/iot-44.jpg','assets/shots/iot-45.jpg']
+  },
+  {
+    id:'dalel', cat:'oss', glyph:'Dalel',
+    title:{en:'Dalel — Museum Guide',ar:'دليل — مرشد المتاحف'},
+    desc:{en:'A museum guide app with image recognition and 3D artifact exploration, exhibits browsing and search, and a built-in bazar shop with cart — Firebase-backed with shimmer loading and smooth navigation.',ar:'تطبيق مرشد متاحف: تعرف على الصور واستكشاف قطع أثرية ثلاثي الأبعاد، تصفح معروضات وبحث ومتجر بازار بسلة شراء — مدعوم بـ Firebase مع تحميل shimmer وتنقل سلس.'},
+    tags:['Flutter','Firebase','Bloc','go_router','E-commerce'],
+    links:[{t:'GitHub',u:'https://github.com/AhmedAmin44/Dalel'}]
+  },
+  {
+    id:'shopme', cat:'oss', glyph:'ShopMe',
+    title:{en:'ShopMe — E-Commerce App',ar:'ShopMe — تطبيق تجارة إلكترونية'},
+    desc:{en:'DEPI final project: a full e-commerce app with clothes & accessories browsing, Google/Facebook sign-in, notifications, and profile — Clean Architecture on Firebase.',ar:'مشروع تخرج DEPI: تطبيق تجارة إلكترونية كامل بتصفح ملابس وإكسسوارات وتسجيل بجوجل وفيسبوك وإشعارات وبروفايل — Clean Architecture على Firebase.'},
+    tags:['Flutter','Clean Architecture','Firebase','Bloc','Social Auth'],
+    links:[{t:'GitHub',u:'https://github.com/AhmedAmin44/DEPI-Final-Project'}]
+  },
+  {
+    id:'graduation', cat:'oss', glyph:'Benha',
+    title:{en:'Benha University Student App',ar:'تطبيق طلاب جامعة بنها'},
+    desc:{en:'Graduation project: students submit application requests and track their status — onboarding, JWT-secured REST API with Dio, image uploads, and Cubit state management.',ar:'مشروع التخرج: الطلاب بيقدموا طلبات وبيتابعوا حالتها — شاشات تعريفية وAPI آمن بـ JWT مع Dio ورفع صور وإدارة حالة Cubit.'},
+    tags:['Flutter','Cubit','Dio','JWT','REST APIs'],
+    links:[{t:'GitHub',u:'https://github.com/AhmedAmin44/Graduation-Project'}]
+  },
+  {
+    id:'bookly', cat:'oss', glyph:'Bookly',
+    title:{en:'Bookly — Free Books',ar:'Bookly — كتب مجانية'},
+    desc:{en:'A reading app for book lovers: browse and search a library of free books, bookmark favorites, and enjoy a clean reading experience.',ar:'تطبيق قراءة لمحبي الكتب: تصفح وبحث في مكتبة كتب مجانية وحفظ المفضلة وتجربة قراءة نظيفة.'},
+    tags:['Flutter','GetX','Google Fonts'],
+    links:[{t:'GitHub',u:'https://github.com/AhmedAmin44/Bookly-App'}]
+  },
+  {
+    id:'interview', cat:'oss', glyph:'API',
+    title:{en:'Products API App',ar:'تطبيق منتجات API'},
+    desc:{en:'Interview-task app demonstrating routing, Bloc state management, and Dio API integration: splash, product listing, search, and product details with responsive UI.',ar:'تطبيق مهمة مقابلة بيوري التنقل وإدارة حالة Bloc وربط API بـ Dio: شاشة بداية وقائمة منتجات وبحث وتفاصيل منتج بواجهة متجاوبة.'},
+    tags:['Flutter','Bloc','Dio','go_router'],
+    links:[{t:'GitHub',u:'https://github.com/AhmedAmin44/Flutter-Test'}],
+    shots:[
+      'https://raw.githubusercontent.com/AhmedAmin44/Flutter-Test/main/assets/screenshots/Home1.png',
+      'https://raw.githubusercontent.com/AhmedAmin44/Flutter-Test/main/assets/screenshots/Search.png',
+      'https://raw.githubusercontent.com/AhmedAmin44/Flutter-Test/main/assets/screenshots/info.jpg'
+    ]
+  }
+];
+
+const I18N = {
+  en:{navAbout:'About',navSkills:'Skills',navExp:'Experience',navProjects:'Projects',navCerts:'Certifications',navContact:'Contact',
+    role:'Flutter Developer · Mobile App Developer',
+    heroP:'I build fast iOS & Android apps from one codebase with Flutter & Dart — real-time ride-hailing, booking marketplaces, e-learning platforms, and clean architecture that ships to the stores.',
+    ctaProjects:'View projects',statProjects:'Projects built',statRepos:'Public GitHub repos',statRoles:'Multi-role platforms',
+    aboutH:'About me',aboutP:'Mobile Developer at Ofq (Cairo) since September 2024, previously with the Digital Egypt Pioneers Initiative (DEPI). Benha University IT graduate (2021–2025). I build complete products with Flutter & Dart: multi-role platforms with real-time tracking, wallets and bookings, e-learning apps with quizzes and dashboards, and secure systems with OTP auth — using Cubit/Bloc, MVVM and Clean Architecture, Firebase, REST APIs, Socket.IO, and Google Maps.',
+    skillsH:'Skills',skillsP:'The stack I use every day, proven across the projects below.',
+    expH:'Experience',
+    ofqP:'Building Ofq Tech, an e-learning platform: a student app with video lessons, PDFs, timed quizzes, assignments and wallet recharge, plus an admin dashboard — and QR-code inventory tooling, with Flutter, Firebase, Cubit, and MVVM.',
+    depiP:'Built ShopMe, a full e-commerce app with Clean Architecture — product browsing, authentication, and Firebase backend.',
+    eduH:'B.Sc. Information Technology — Benha University',
+    eduP:'Graduation project: a student application app for submitting and tracking university requests, built with Flutter, Cubit, Dio REST APIs, and JWT auth.',
+    projH:'Projects',projP:'Flagship products, professional work, and open-source apps — tap any screenshot to enlarge it.',
+    certsH:'Certifications',certsP:'Training and courses behind the work.',
+    contactH:"Let's build your app",contactP:'Have an app idea, a Flutter role, or a freelance project? Reach me on LinkedIn or GitHub — I reply fast.',
+    fAll:'All',fWork:'Professional',fOss:'Open source',fUnpub:'Featured products'},
+  ar:{navAbout:'عني',navSkills:'المهارات',navExp:'الخبرة',navProjects:'المشاريع',navCerts:'الشهادات',navContact:'تواصل',
+    role:'مطور Flutter · مطور تطبيقات موبايل',
+    heroP:'ببني تطبيقات iOS وAndroid سريعة من كود واحد بـ Flutter وDart — منصات توصيل لحظية وأسواق حجوزات ومنصات تعليم إلكتروني ومعمارية نظيفة بتوصل للمتاجر.',
+    ctaProjects:'شوف المشاريع',statProjects:'مشروع اتبنى',statRepos:'ريبو عام على GitHub',statRoles:'منصات متعددة الأدوار',
+    aboutH:'عني',aboutP:'مطور موبايل في Ofq بالقاهرة من سبتمبر 2024، وقبلها في مبادرة رواد مصر الرقمية DEPI. خريج تكنولوجيا معلومات جامعة بنها (2021–2025). ببني منتجات كاملة بـ Flutter وDart: منصات متعددة الأدوار بتتبع لحظي ومحافظ وحجوزات، وتطبيقات تعليم باختبارات ولوحات تحكم، وأنظمة آمنة بمصادقة OTP — باستخدام Cubit/Bloc ومعمارية MVVM وClean Architecture وFirebase وREST APIs وSocket.IO وGoogle Maps.',
+    skillsH:'المهارات',skillsP:'الستاك اللي بشتغل بيه كل يوم، ومثبت في المشاريع اللي تحت.',
+    expH:'الخبرة',
+    ofqP:'ببني Ofq Tech، منصة تعليم إلكتروني: تطبيق طالب بدروس فيديو وPDF واختبارات مؤقتة وواجبات وشحن محفظة، ولوحة تحكم إدارية — بالإضافة لأدوات مخزون QR، بـ Flutter وFirebase وCubit وMVVM.',
+    depiP:'بنيت ShopMe، تطبيق تجارة إلكترونية كامل بـ Clean Architecture — تصفح منتجات ومصادقة وباك إند Firebase.',
+    eduH:'بكالوريوس تكنولوجيا المعلومات — جامعة بنها',
+    eduP:'مشروع التخرج: تطبيق طلبات طلاب لتقديم ومتابعة طلبات الجامعة، بـ Flutter وCubit وREST APIs بـ Dio ومصادقة JWT.',
+    projH:'المشاريع',projP:'منتجات رئيسية وشغل احترافي وتطبيقات مفتوحة المصدر — اضغط على أي اسكرين شوت لتكبيره.',
+    certsH:'الشهادات',certsP:'التدريب والكورسات اللي ورا الشغل.',
+    contactH:'يلا نبني تطبيقك',contactP:'عندك فكرة تطبيق أو وظيفة Flutter أو مشروع فريلانس؟ كلمني على LinkedIn أو GitHub — برد بسرعة.',
+    fAll:'الكل',fWork:'احترافي',fOss:'مفتوح المصدر',fUnpub:'منتجات مميزة'}
+};
+
+let lang='en', filter='all';
+const $=s=>document.querySelector(s);
+
+function renderSkills(){
+  $('#skillChips').innerHTML = SKILLS.map(s=>`<span class="chip${s.hot?' hot':''}">${s.n}</span>`).join('');
+}
+function renderCerts(){
+  $('#certGrid').innerHTML = CERTS.map(c=>`<div class="cert"><b>${c.t}</b><span>${c.s}</span></div>`).join('');
+}
+function renderFilters(){
+  const t=I18N[lang];
+  const cats=[['all',t.fAll],['unpub',t.fUnpub],['work',t.fWork],['oss',t.fOss]];
+  $('#filters').innerHTML = cats.map(([k,v])=>`<button class="fbtn${filter===k?' active':''}" data-f="${k}">${v}</button>`).join('');
+  document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderFilters();renderProjects();});
+}
+function renderProjects(){
+  const list = PROJECTS.filter(p=>filter==='all'||p.cat===filter);
+  $('#projectGrid').innerHTML = list.map(p=>`
+    <article class="card">
+      <div class="cover">${p.cover?`<img src="${p.cover}" alt="${p.title[lang]}" loading="lazy">`:`<span class="glyph">${p.glyph||''}</span>`}</div>
+      <div class="body">
+        ${p.badge?`<span class="badge ${p.cat==='work'?'work':''}">${p.badge[lang]}</span>`:''}
+        <h3>${p.title[lang]}</h3>
+        <p>${p.desc[lang]}</p>
+        ${p.shots&&p.shots.length?`<div class="shots">${p.shots.map(s=>`<img src="${s}" alt="screenshot" loading="lazy" class="${s.includes('dashboard')||s.includes('iot-')?'wide':''}">`).join('')}</div>`:''}
+        <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="links">${p.links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${l.t} ↗</a>`).join('')}</div>
+      </div>
+    </article>`).join('');
+  document.querySelectorAll('.shots img').forEach(img=>img.onclick=()=>{
+    const lb=$('#lightbox'); lb.querySelector('img').src=img.src; lb.classList.add('open');
+  });
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir = lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = I18N[lang][el.dataset.i18n]||el.textContent; });
+  $('#langBtn').textContent = lang==='en'?'العربية':'English';
+  renderFilters(); renderProjects();
+}
+$('#langBtn').onclick=()=>{ lang = lang==='en'?'ar':'en'; applyLang(); };
+$('#lightbox').onclick=()=>$('#lightbox').classList.remove('open');
+$('#year').textContent=new Date().getFullYear();
+$('#statProjects').textContent = PROJECTS.length + '+';
+renderSkills(); renderCerts(); applyLang();
+</script>
+</body>
+</html>
