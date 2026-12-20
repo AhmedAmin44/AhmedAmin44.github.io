@@ -329,6 +329,7 @@ footer{margin-top:90px;padding:34px 0 44px;border-top:1px solid rgba(255,255,255
         <div class="gal-main">
           <button class="gal-nav gal-prev" id="gPrev" aria-label="Previous">‹</button>
           <img id="gImg" alt="">
+          <video id="gVid" controls playsinline preload="metadata" style="display:none"></video>
           <button class="gal-nav gal-next" id="gNext" aria-label="Next">›</button>
           <span class="gal-count" id="gCount"></span>
         </div>
@@ -355,7 +356,8 @@ const PROJECTS = [
     desc:{en:'A complete ride-hailing platform with separate user and driver apps: fare negotiation with live driver offers, real-time trip tracking (in-app + Google Maps), in-trip chat and calls, emergency calls, wallets, ratings, support tickets, and an admin dashboard for analytics and profile control — powered by Socket.IO real-time updates and a Node.js/Firebase backend. Built for a client with Ahmed as a partner in the product; store release is in preparation.',ar:'منصة توصيل كاملة بتطبيقين منفصلين للمستخدم والسائق: تفاوض على الأجرة مع عروض سائقين لحظية، تتبع رحلة مباشر (داخل التطبيق وجوجل مابس)، شات ومكالمات أثناء الرحلة، مكالمات طوارئ، محافظ، تقييمات، وتذاكر دعم، ولوحة تحكم للإحصائيات وإدارة الحسابات — بتحديثات لحظية Socket.IO وباك إند Node.js وFirebase. اتبنّى لعميل وأحمد شريك في المنتج، والإطلاق على المتاجر قيد التجهيز.'},
     tags:['Flutter','Socket.IO','Google Maps','Node.js','Firebase','Wallets'],
     links:[{t:'Mostaql',u:'https://mostaql.com/u/Ahmed_Amin44/portfolio'}],
-    shots:['assets/shots/wava-onboard1.jpg','assets/shots/wava-onboard2.jpg','assets/shots/wava-tracking.jpg','assets/shots/wava-nav.jpg','assets/shots/wava-chat.jpg','assets/shots/wava-emergency.jpg','assets/shots/wava-ratings.jpg','assets/shots/wava-wallet.jpg']
+    shots:['assets/shots/wava-onboard1.jpg','assets/shots/wava-onboard2.jpg','assets/shots/wava-tracking.jpg','assets/shots/wava-nav.jpg','assets/shots/wava-chat.jpg','assets/shots/wava-emergency.jpg','assets/shots/wava-ratings.jpg','assets/shots/wava-wallet.jpg'],
+    videos:[{src:'assets/videos/wava-demo.mp4',poster:'assets/videos/wava-poster.jpg'}]
   },
   {
     id:'safhati', cat:'work', cover:'assets/cover-safhati.jpg', badge:{en:'Professional work · Ofq',ar:'شغل احترافي · Ofq'},
@@ -429,6 +431,7 @@ const PROJECTS = [
     title:{en:'Benha University Student App',ar:'تطبيق طلاب جامعة بنها'},
     desc:{en:'Graduation project: students submit application requests and track their status — onboarding, JWT-secured REST API with Dio, image uploads, and Cubit state management.',ar:'مشروع التخرج: الطلاب بيقدموا طلبات وبيتابعوا حالتها — شاشات تعريفية وAPI آمن بـ JWT مع Dio ورفع صور وإدارة حالة Cubit.'},
     tags:['Flutter','Cubit','Dio','JWT','REST APIs'],
+    videos:[{src:'assets/videos/graduation-demo.mp4',poster:'assets/videos/graduation-poster.jpg'}],
     links:[{t:'GitHub',u:'https://github.com/AhmedAmin44/Graduation-Project'}]
   },
   {
@@ -461,8 +464,8 @@ const CERTS = [
 ];
 const SKILLS = ['Flutter','Dart','Cubit / Bloc','Provider','GetX','MVVM','Clean Architecture','Firebase','Supabase','REST APIs','Socket.IO','Google Maps','Hive','Node.js','Git & GitHub','UI/UX'];
 const I18N = {
- en:{navAbout:'About',navProjects:'Projects',navCerts:'Certifications',navContact:'Contact',kicker:'Available for work · Cairo, Egypt',typed:'Flutter Developer — I build apps people love to use.',heroSub:'I build complete iOS & Android products from one Flutter codebase — real-time ride-hailing, booking marketplaces, e-learning platforms, wallets, and clean architecture that ships.',ctaProjects:'Explore projects',ctaContact:'Get in touch',stProjects:'Projects built',stRepos:'Public GitHub repos',stCerts:'Certifications',stPlatforms:'Multi-role platforms',scroll:'Scroll',aboutKick:'Who I am',aboutTitle:'About me',aboutText:'Mobile Developer at Ofq (Cairo) since September 2024, previously with the Digital Egypt Pioneers Initiative (DEPI). Benha University IT graduate (2021–2025). I build complete products with Flutter & Dart: multi-role platforms with real-time tracking, wallets and bookings, e-learning apps with quizzes and dashboards, and secure systems with OTP auth — using Cubit/Bloc, MVVM and Clean Architecture, Firebase, REST APIs, Socket.IO, and Google Maps.',exp1t:'Mobile Developer — Ofq',exp1d:'Building Ofq Tech e-learning (student app + admin dashboard), the Safhati booking platform, and QR inventory tooling with Flutter, Firebase, Cubit, and MVVM.',exp2t:'Mobile Application Developer — DEPI',exp2d:'Digital Egypt Pioneers Initiative (MCIT). Built ShopMe, a full e-commerce app with Clean Architecture and Firebase.',exp3t:'B.Sc. Information Technology — Benha University',exp3d:'Graduation project: student application app for submitting and tracking university requests — Flutter, Cubit, Dio REST APIs, JWT auth.',projKick:'Selected work',projTitle:'Projects',projSub:'Flagship products, professional work, and open-source apps. Tap any project to open its full story and screenshots.',certKick:'Proof of training',certTitle:'Certifications',certSub:'The actual certificates behind the work — tap any one to view it full size.',conKick:"Let's talk",conTitle:'Contact',conSub:'Open to Flutter roles, freelance projects, and product collaborations. The fastest way to reach me is WhatsApp or email.',cPhone:'Phone / WhatsApp',cCall:'Call',cEmail:'Email',cMail:'Send email',cLoc:'Location',cLocVal:'Cairo, Egypt',cRemote:'Remote friendly',cSocial:'Profiles',cSocialVal:'LinkedIn · Mostaql · GitHub',footer:'© 2026 Ahmed Amin — Flutter Developer · Cairo, Egypt',fAll:'All projects',fUnpub:'Featured products',fWork:'Professional work',fOss:'Open source',viewDetails:'View details',screenshots:'screenshots',screenshot:'screenshot',catUnpub:'Featured product',catWork:'Professional work',catOss:'Open source',openLink:'Open'},
- ar:{navAbout:'عنّي',navProjects:'المشاريع',navCerts:'الشهادات',navContact:'تواصل',kicker:'متاح للشغل · القاهرة، مصر',typed:'مطور Flutter — ببني تطبيقات الناس تحب تستخدمها.',heroSub:'ببني منتجات iOS وAndroid كاملة من كود Flutter واحد — منصات نقل لحظية، ماركت بليس حجوزات، منصات تعليم، محافظ، ومعمارية نضيفة بتطلع للمتاجر.',ctaProjects:'شوف المشاريع',ctaContact:'كلمني',stProjects:'مشروع اتبنى',stRepos:'ريبو عام على GitHub',stCerts:'شهادة',stPlatforms:'منصات متعددة الأدوار',scroll:'انزل',aboutKick:'أنا مين',aboutTitle:'عنّي',aboutText:'مطور موبايل في Ofq (القاهرة) من سبتمبر 2024، وقبلها في مبادرة رواد مصر الرقمية DEPI. خريج تكنولوجيا معلومات جامعة بنها (2021–2025). ببني منتجات كاملة بـ Flutter وDart: منصات متعددة الأدوار بتتبع لحظي ومحافظ وحجوزات، تطبيقات تعليم بامتحانات ولوحات تحكم، وأنظمة آمنة بـ OTP — باستخدام Cubit/Bloc وMVVM وClean Architecture وFirebase وREST APIs وSocket.IO وخرائط جوجل.',exp1t:'مطور موبايل — Ofq',exp1d:'ببني منصة Ofq Tech التعليمية (تطبيق طالب ولوحة تحكم)، ومنصة حجوزات صفحتي، وأدوات مخزون QR بـ Flutter وFirebase وCubit وMVVM.',exp2t:'مطور تطبيقات موبايل — DEPI',exp2d:'مبادرة رواد مصر الرقمية (وزارة الاتصالات). بنيت ShopMe، تطبيق تجارة إلكترونية كامل بـ Clean Architecture وFirebase.',exp3t:'بكالوريوس تكنولوجيا معلومات — جامعة بنها',exp3d:'مشروع التخرج: تطبيق طلبات طلابية لتقديم ومتابعة طلبات الجامعة — Flutter وCubit وDio وJWT.',projKick:'شغل مختار',projTitle:'المشاريع',projSub:'منتجات مميزة وشغل احترافي وتطبيقات أوبن سورس. دوس على أي مشروع عشان تشوف قصته الكاملة واسكريناته.',certKick:'إثبات التدريب',certTitle:'الشهادات',certSub:'الشهادات الحقيقية ورا الشغل — دوس على أي شهادة عشان تشوفها بحجمها الكامل.',conKick:'نتكلم؟',conTitle:'تواصل',conSub:'متاح لفرص Flutter ومشاريع فريلانس وتعاون على منتجات. أسرع طريقة توصلني بيها واتساب أو الإيميل.',cPhone:'تليفون / واتساب',cCall:'اتصال',cEmail:'الإيميل',cMail:'ابعت إيميل',cLoc:'المكان',cLocVal:'القاهرة، مصر',cRemote:'متاح ريموت',cSocial:'الحسابات',cSocialVal:'لينكدإن · مستقل · GitHub',footer:'© 2026 أحمد أمين — مطور Flutter · القاهرة، مصر',fAll:'كل المشاريع',fUnpub:'منتجات مميزة',fWork:'شغل احترافي',fOss:'أوبن سورس',viewDetails:'شوف التفاصيل',screenshots:'اسكرينات',screenshot:'اسكرين',catUnpub:'منتج مميز',catWork:'شغل احترافي',catOss:'أوبن سورس',openLink:'افتح'}
+ en:{navAbout:'About',navProjects:'Projects',navCerts:'Certifications',navContact:'Contact',kicker:'Available for work · Cairo, Egypt',typed:'Flutter Developer — I build apps people love to use.',heroSub:'I build complete iOS & Android products from one Flutter codebase — real-time ride-hailing, booking marketplaces, e-learning platforms, wallets, and clean architecture that ships.',ctaProjects:'Explore projects',ctaContact:'Get in touch',stProjects:'Projects built',stRepos:'Public GitHub repos',stCerts:'Certifications',stPlatforms:'Multi-role platforms',scroll:'Scroll',aboutKick:'Who I am',aboutTitle:'About me',aboutText:'Mobile Developer at Ofq (Cairo) since September 2024, previously with the Digital Egypt Pioneers Initiative (DEPI). Benha University IT graduate (2021–2025). I build complete products with Flutter & Dart: multi-role platforms with real-time tracking, wallets and bookings, e-learning apps with quizzes and dashboards, and secure systems with OTP auth — using Cubit/Bloc, MVVM and Clean Architecture, Firebase, REST APIs, Socket.IO, and Google Maps.',exp1t:'Mobile Developer — Ofq',exp1d:'Building Ofq Tech e-learning (student app + admin dashboard), the Safhati booking platform, and QR inventory tooling with Flutter, Firebase, Cubit, and MVVM.',exp2t:'Mobile Application Developer — DEPI',exp2d:'Digital Egypt Pioneers Initiative (MCIT). Built ShopMe, a full e-commerce app with Clean Architecture and Firebase.',exp3t:'B.Sc. Information Technology — Benha University',exp3d:'Graduation project: student application app for submitting and tracking university requests — Flutter, Cubit, Dio REST APIs, JWT auth.',projKick:'Selected work',projTitle:'Projects',projSub:'Flagship products, professional work, and open-source apps. Tap any project to open its full story and screenshots.',certKick:'Proof of training',certTitle:'Certifications',certSub:'The actual certificates behind the work — tap any one to view it full size.',conKick:"Let's talk",conTitle:'Contact',conSub:'Open to Flutter roles, freelance projects, and product collaborations. The fastest way to reach me is WhatsApp or email.',cPhone:'Phone / WhatsApp',cCall:'Call',cEmail:'Email',cMail:'Send email',cLoc:'Location',cLocVal:'Cairo, Egypt',cRemote:'Remote friendly',cSocial:'Profiles',cSocialVal:'LinkedIn · Mostaql · GitHub',footer:'© 2026 Ahmed Amin — Flutter Developer · Cairo, Egypt',fAll:'All projects',fUnpub:'Featured products',fWork:'Professional work',fOss:'Open source',viewDetails:'View details',screenshots:'screenshots',screenshot:'screenshot',video:'video',videos:'videos',catUnpub:'Featured product',catWork:'Professional work',catOss:'Open source',openLink:'Open'},
+ ar:{navAbout:'عنّي',navProjects:'المشاريع',navCerts:'الشهادات',navContact:'تواصل',kicker:'متاح للشغل · القاهرة، مصر',typed:'مطور Flutter — ببني تطبيقات الناس تحب تستخدمها.',heroSub:'ببني منتجات iOS وAndroid كاملة من كود Flutter واحد — منصات نقل لحظية، ماركت بليس حجوزات، منصات تعليم، محافظ، ومعمارية نضيفة بتطلع للمتاجر.',ctaProjects:'شوف المشاريع',ctaContact:'كلمني',stProjects:'مشروع اتبنى',stRepos:'ريبو عام على GitHub',stCerts:'شهادة',stPlatforms:'منصات متعددة الأدوار',scroll:'انزل',aboutKick:'أنا مين',aboutTitle:'عنّي',aboutText:'مطور موبايل في Ofq (القاهرة) من سبتمبر 2024، وقبلها في مبادرة رواد مصر الرقمية DEPI. خريج تكنولوجيا معلومات جامعة بنها (2021–2025). ببني منتجات كاملة بـ Flutter وDart: منصات متعددة الأدوار بتتبع لحظي ومحافظ وحجوزات، تطبيقات تعليم بامتحانات ولوحات تحكم، وأنظمة آمنة بـ OTP — باستخدام Cubit/Bloc وMVVM وClean Architecture وFirebase وREST APIs وSocket.IO وخرائط جوجل.',exp1t:'مطور موبايل — Ofq',exp1d:'ببني منصة Ofq Tech التعليمية (تطبيق طالب ولوحة تحكم)، ومنصة حجوزات صفحتي، وأدوات مخزون QR بـ Flutter وFirebase وCubit وMVVM.',exp2t:'مطور تطبيقات موبايل — DEPI',exp2d:'مبادرة رواد مصر الرقمية (وزارة الاتصالات). بنيت ShopMe، تطبيق تجارة إلكترونية كامل بـ Clean Architecture وFirebase.',exp3t:'بكالوريوس تكنولوجيا معلومات — جامعة بنها',exp3d:'مشروع التخرج: تطبيق طلبات طلابية لتقديم ومتابعة طلبات الجامعة — Flutter وCubit وDio وJWT.',projKick:'شغل مختار',projTitle:'المشاريع',projSub:'منتجات مميزة وشغل احترافي وتطبيقات أوبن سورس. دوس على أي مشروع عشان تشوف قصته الكاملة واسكريناته.',certKick:'إثبات التدريب',certTitle:'الشهادات',certSub:'الشهادات الحقيقية ورا الشغل — دوس على أي شهادة عشان تشوفها بحجمها الكامل.',conKick:'نتكلم؟',conTitle:'تواصل',conSub:'متاح لفرص Flutter ومشاريع فريلانس وتعاون على منتجات. أسرع طريقة توصلني بيها واتساب أو الإيميل.',cPhone:'تليفون / واتساب',cCall:'اتصال',cEmail:'الإيميل',cMail:'ابعت إيميل',cLoc:'المكان',cLocVal:'القاهرة، مصر',cRemote:'متاح ريموت',cSocial:'الحسابات',cSocialVal:'لينكدإن · مستقل · GitHub',footer:'© 2026 أحمد أمين — مطور Flutter · القاهرة، مصر',fAll:'كل المشاريع',fUnpub:'منتجات مميزة',fWork:'شغل احترافي',fOss:'أوبن سورس',viewDetails:'شوف التفاصيل',screenshots:'اسكرينات',screenshot:'اسكرين',video:'فيديو',videos:'فيديوهات',catUnpub:'منتج مميز',catWork:'شغل احترافي',catOss:'أوبن سورس',openLink:'افتح'}
 };
 let lang='en', filter='all', cur=null, gIdx=0, lbList=[], lbIdx=0;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -480,7 +483,7 @@ function renderFilters(){
 function renderProjects(){
   const list=PROJECTS.filter(p=>filter==='all'||p.cat===filter);
   $('#projectGrid').innerHTML=list.map((p)=>{
-    const i=PROJECTS.indexOf(p); const n=(p.shots||[]).length;
+    const i=PROJECTS.indexOf(p); const n=(p.shots||[]).length; const nv=(p.videos||[]).length; const cntTxt=[nv?nv+' '+(nv>1?I18N[lang].videos:I18N[lang].video):'',n?n+' '+(n>1?I18N[lang].screenshots:I18N[lang].screenshot):''].filter(Boolean).join(' · ');
     return `<article class="glass pcard reveal in" data-id="${p.id}" tabindex="0">
       <div class="thumb"><span class="badge">${p.badge?p.badge[lang]:catLabel(p.cat)}</span>${thumbHTML(p,i)}</div>
       <div class="pbody">
@@ -488,7 +491,7 @@ function renderProjects(){
         <div class="meta">${catLabel(p.cat)}</div>
         <p class="desc">${p.desc[lang]}</p>
         <div class="ptags">${(p.tags||[]).slice(0,4).map(t=>`<span>${t}</span>`).join('')}</div>
-        <div class="pfoot"><span class="view-btn">${I18N[lang].viewDetails} →</span><span class="shots-count">${n?n+' '+(n>1?I18N[lang].screenshots:I18N[lang].screenshot):''}</span></div>
+        <div class="pfoot"><span class="view-btn">${I18N[lang].viewDetails} →</span><span class="shots-count">${cntTxt}</span></div>
       </div></article>`;
   }).join('');
   $$('#projectGrid .pcard').forEach(c=>{
@@ -505,14 +508,15 @@ function renderCerts(){
     el.onkeydown=e=>{if(e.key==='Enter'){openLightbox(CERTS.map(c=>({src:c.img,cap:c[lang].t})),+el.dataset.i);}};
   });
 }
-function galList(){ if(!cur) return []; const s=(cur.shots||[]).slice(); if(cur.cover&&!s.includes(cur.cover)) s.unshift(cur.cover); return s; }
+function galList(){ if(!cur) return []; const v=(cur.videos||[]).map(x=>({type:'video',src:x.src,poster:x.poster})); const s=(cur.shots||[]).slice(); if(cur.cover&&!s.includes(cur.cover)) s.unshift(cur.cover); return v.concat(s.map(x=>({type:'img',src:x}))); }
 function setGal(i){
   const list=galList(); if(!list.length) return;
   gIdx=(i+list.length)%list.length;
-  const img=$('#gImg'); img.style.opacity=0;
-  img.onload=()=>img.style.opacity=1; img.src=list[gIdx];
+  const it=list[gIdx]; const img=$('#gImg'); const vid=$('#gVid');
+  if(it.type==='video'){ img.style.display='none'; vid.style.display=''; if(vid.getAttribute('src')!==it.src){vid.src=it.src;} vid.poster=it.poster||''; }
+  else{ vid.pause(); vid.removeAttribute('src'); vid.load(); vid.style.display='none'; img.style.display=''; img.style.opacity=0; img.onload=()=>img.style.opacity=1; img.src=it.src; }
   $('#gCount').textContent=(gIdx+1)+' / '+list.length;
-  $$('#gThumbs img').forEach((t,j)=>t.classList.toggle('sel',j===gIdx));
+  $$('#gThumbs > *').forEach((t,j)=>t.classList.toggle('sel',j===gIdx));
   const sel=$('#gThumbs .sel'); if(sel) sel.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
 }
 function openProject(id){
@@ -526,13 +530,13 @@ function openProject(id){
   $('#mLinks').innerHTML=(cur.links||[]).map(l=>`<a class="btn btn-glass" style="padding:10px 20px" href="${l.u}" target="_blank" rel="noopener">${l.t} ↗</a>`).join('');
   const list=galList();
   $('#mGal').style.display=list.length?'':'none';
-  $('#gThumbs').innerHTML=list.map((s,j)=>`<img src="${s}" alt="" data-j="${j}">`).join('');
-  $$('#gThumbs img').forEach(t=>t.onclick=()=>setGal(+t.dataset.j));
+  $('#gThumbs').innerHTML=list.map((s,j)=>s.type==='video'?`<button class="tv" data-j="${j}" aria-label="video"><img src="${s.poster}" alt=""></button>`:`<img src="${s.src}" alt="" data-j="${j}">`).join('');
+  $$('#gThumbs > *').forEach(t=>t.onclick=()=>setGal(+t.dataset.j));
   if(list.length) setGal(0);
   $('#overlay').classList.add('open'); document.body.style.overflow='hidden';
   $('#overlay').scrollTop=0;
 }
-function closeProject(){ $('#overlay').classList.remove('open'); document.body.style.overflow=''; cur=null; }
+function closeProject(){ const v=$('#gVid'); if(v){v.pause();} $('#overlay').classList.remove('open'); document.body.style.overflow=''; cur=null; }
 function openLightbox(list,i){ lbList=list; lbIdx=i; showLb(); $('#lightbox').classList.add('open'); }
 function showLb(){ const it=lbList[lbIdx]; $('#lbImg').src=it.src; $('#lbCap').textContent=it.cap||''; $('#lbPrev').style.display=lbList.length>1?'':'none'; $('#lbNext').style.display=lbList.length>1?'':'none'; }
 function closeLb(){ $('#lightbox').classList.remove('open'); }
@@ -540,7 +544,7 @@ $('#mClose').onclick=closeProject;
 $('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeProject();});
 $('#gPrev').onclick=()=>setGal(gIdx-1);
 $('#gNext').onclick=()=>setGal(gIdx+1);
-$('#gImg').onclick=()=>{ const list=galList(); openLightbox(list.map(s=>({src:s,cap:cur.title[lang]})),gIdx); };
+$('#gImg').onclick=()=>{ const list=galList(); const imgs=list.filter(x=>x.type==='img'); const idx=imgs.findIndex(x=>x.src===list[gIdx].src); openLightbox(imgs.map(s=>({src:s.src,cap:cur.title[lang]})),Math.max(idx,0)); };
 $('#lbClose').onclick=closeLb;
 $('#lbPrev').onclick=()=>{lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLb();};
 $('#lbNext').onclick=()=>{lbIdx=(lbIdx+1)%lbList.length;showLb();};
